@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+/design-audit/
+/design-plan/
+/design-review/
+/review.html
+/review.json
+/scope.json
