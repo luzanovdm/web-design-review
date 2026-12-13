@@ -10,8 +10,8 @@ from collections import Counter
 from pathlib import Path
 from urllib.parse import quote
 
-LABEL = dict(match="Совпало", code="Нужен кадр", diff="Расхождение",
-             decision="Нужно решение", exception="Отклонение", open="Не проверено")
+LABEL = dict(match="Matched", code="Screenshot needed", diff="Mismatch",
+             decision="Decision needed", exception="Exception", open="Unverified")
 
 
 def require(condition, message):
@@ -22,7 +22,7 @@ def require(condition, message):
 def unique(pairs):
     result = {}
     for key, value in pairs:
-        require(key not in result, f"Повтор ключа {key}")
+        require(key not in result, f"Duplicate key {key}")
         result[key] = value
     return result
 
@@ -43,7 +43,7 @@ def existing(base, value):
     if not value:
         return None
     require(isinstance(value, str) and not Path(value).is_absolute(),
-            f"Нужен относительный путь {value!r}")
+            f"Expected a relative path, got {value!r}")
     path = (base / value).resolve()
     return path if path.is_file() and path.stat().st_size else None
 
@@ -66,20 +66,20 @@ def viewport(entry):
     value = entry["viewport"]
     require(isinstance(value, list) and len(value) == 2 and
             all(type(n) is int and n > 0 for n in value),
-            f"Ожидались ширина и высота viewport в CSS px, получено {value!r}")
+            f"Expected viewport width and height in CSS px, got {value!r}")
     return tuple(value)
 
 
 def fits(size, view, entry):
     scale = entry.get("scale", 1)
     require(type(scale) in (int, float) and math.isfinite(scale) and scale > 0,
-            f"Неверный масштаб PNG {scale!r}")
+            f"Invalid PNG scale {scale!r}")
     return size and all(abs(n - css * scale) < 1 for n, css in zip(size, view))
 
 
 def frame(title, path, size, out, overlay=None):
     if not size:
-        return f"<figure><figcaption>{title}</figcaption>Нет PNG</figure>"
+        return f"<figure><figcaption>{title}</figcaption>Missing PNG</figure>"
     url = link(path, out)
     layer = (f'<img class="overlay" loading="lazy" src="{link(overlay, out)}" alt="">' if overlay else "")
     return (f'<figure><figcaption>{title} · {size[0]} × {size[1]}</figcaption>'
@@ -89,19 +89,19 @@ def frame(title, path, size, out, overlay=None):
 def render(args):
     scope, review = read(args.scope), read(args.review)
     require(isinstance(scope, list) and scope and isinstance(review, dict),
-            "Ожидаются непустой массив целей и словарь результатов")
-    require(args.build.strip(), "Не указана сборка")
+            "Expected a nonempty array of targets and an object of review results")
+    require(args.build.strip(), "Missing build ID")
     ids, originals, seen_frames = set(), set(), Counter()
     for state in scope:
         key = state["id"]
-        require(isinstance(key, str) and key.strip() and key not in ids, f"Неверный или повторный ID {key}")
+        require(isinstance(key, str) and key.strip() and key not in ids, f"Invalid or duplicate ID {key}")
         ids.add(key)
         originals.update(existing(args.scope.parent, state.get(k)) for k in ("before", "target"))
-        require(isinstance(state["checks"], dict) and state["checks"], f"{key} без критериев")
+        require(isinstance(state["checks"], dict) and state["checks"], f"{key} has no checks")
         actual = existing(args.review.parent, review.get(key, {}).get("actual"))
         if actual:
             seen_frames[actual] += 1
-    require(not (review.keys() - ids), f"Неизвестные ID {sorted(review.keys() - ids)}")
+    require(not (review.keys() - ids), f"Unknown IDs {sorted(review.keys() - ids)}")
     cards, states, decisions = [], Counter(), Counter()
     counts = {}
     for state in scope:
@@ -109,7 +109,7 @@ def render(args):
         result = review.get(key, {})
         answers = result.get("checks", {})
         require(isinstance(answers, dict) and not (answers.keys() - state["checks"].keys()),
-                f"{key} содержит неизвестные проверки")
+                f"{key} contains unknown checks")
         before, target = [existing(args.scope.parent, state.get(k)) for k in ("before", "target")]
         actual = existing(args.review.parent, result.get("actual"))
         bs, ts, ac = map(png, (before, target, actual))
@@ -118,44 +118,44 @@ def render(args):
         observed = viewport(result) if "viewport" in result else None
         issues = []
         if result and observed != view:
-            issues.append("Размер окна отличается или не указан")
+            issues.append("Viewport differs or is missing")
         if result and not result.get("browser", "").strip():
-            issues.append("Не указан браузер")
+            issues.append("Missing browser")
         if result and state.get("browser") and state["browser"] != result.get("browser"):
-            issues.append("Браузер отличается от ожидаемого")
+            issues.append("Browser differs from the target")
         if ts and not fits(ts, view, state):
-            issues.append("Размер цели не соответствует viewport и scale")
+            issues.append("Target dimensions do not match the viewport and scale")
         if ac and observed and not fits(ac, observed, result):
-            issues.append("Размер снимка не соответствует viewport и scale")
+            issues.append("Screenshot dimensions do not match the viewport and scale")
         if not ts:
-            issues.append("Нет целевого PNG")
+            issues.append("Missing target PNG")
         if not ac:
-            issues.append("Нет снимка страницы")
+            issues.append("Missing page screenshot")
         if result and result.get("build") != args.build:
-            issues.append("Версия отличается или не указана")
+            issues.append("Version differs or is missing")
         if actual and (actual in originals or seen_frames[actual] > 1):
-            issues.append("Повторно использован файл снимка")
+            issues.append("Reused screenshot file")
         comparable = ts and ac and observed == view and fits(ts, view, state) and fits(ac, view, result)
         if ts and ac and not comparable:
-            issues.append("Наложение недоступно")
+            issues.append("Overlay unavailable")
         rows, flags = [], set()
         for cid, spec in state["checks"].items():
             title = spec if isinstance(spec, str) else spec["text"]
-            require(isinstance(title, str) and title.strip(), f"{key}/{cid} без описания")
+            require(isinstance(title, str) and title.strip(), f"{key}/{cid} has no description")
             item = answers.get(cid, {})
             status = item.get("status", "open")
-            require(status in LABEL, f"{key}/{cid} неизвестный статус {status}")
+            require(status in LABEL, f"{key}/{cid} has unknown status {status}")
             proof = existing(args.review.parent, item.get("proof"))
             note = item.get("note", "").strip()
             missing = []
             if status in ("match", "exception"):
                 if not note:
-                    missing.append("нет наблюдения")
+                    missing.append("missing observation")
                 if (isinstance(spec, dict) and spec.get("evidence") or item.get("proof")) and not proof:
-                    missing.append("нет подтверждения")
+                    missing.append("missing evidence")
                 if issues or missing:
                     status = "open"
-            proof_link = f'<a href="{link(proof,args.out)}">Свидетельство</a>' if proof else ""
+            proof_link = f'<a href="{link(proof,args.out)}">Evidence</a>' if proof else ""
             flags.add(status)
             decisions[status] += 1
             rows.append(f'<li><b>{LABEL[status]}</b> · {esc(cid)} · {esc(title)}'
@@ -164,37 +164,37 @@ def render(args):
             "exception" if flags <= {"match", "exception"} else "open")
         states[category] += 1
         counts.setdefault(label, Counter())[category] += 1
-        images = (frame("До", before, bs, args.out) + frame("Цель", target, ts, args.out, actual if comparable else None)
-                  + frame("Сайт", actual, ac, args.out))
+        images = (frame("Before", before, bs, args.out) + frame("Target", target, ts, args.out, actual if comparable else None)
+                  + frame("Site", actual, ac, args.out))
         control = ""
         if comparable:
-            control = ('<label>Наложить сайт на цель '
+            control = ('<label>Overlay site screenshot on target '
                        '<input type="range" min="0" max="100" value="0" '
                        'oninput="this.closest(\'article\').style.setProperty(\'--alpha\',this.value/100)"></label>')
         browser = result.get("browser") or state.get("browser") or "—"
         cards.append(f'<article class="{category}" data-view="{label}" style="--width:{view[0]}px"><h2>{esc(key)} · {esc(state["name"])}</h2>'
-                     f'<p>{label} CSS px · {esc(browser)} · версия {esc(result.get("build", "—"))}</p>'
+                     f'<p>{label} CSS px · {esc(browser)} · version {esc(result.get("build", "—"))}</p>'
                      f'<p class="warning">{" · ".join(issues)}</p>'
                      f'{control}<section>{images}</section><ul>{"".join(rows)}</ul></article>')
-    summary = (f'Варианты — совпало {states["match"]}/{len(scope)}, '
-               f'с отклонениями {states["exception"]}, открыто {states["open"]}. '
-               f'Решения — совпало {decisions["match"]}/{sum(decisions.values())}.')
+    summary = (f'Variants matched {states["match"]}/{len(scope)}, '
+               f'exceptions {states["exception"]}, open {states["open"]}. '
+               f'Checks matched {decisions["match"]}/{sum(decisions.values())}.')
     options = "".join(f'<option value="{label}">{label} · {cnt["match"]}/{sum(cnt.values())}</option>'
                       for label, cnt in counts.items())
     page = PAGE.replace("@options@", options).replace("@summary@", esc(summary)).replace("@build@", esc(args.build))
-    require(args.out.suffix.lower() == ".html" and not args.out.is_symlink(), "Нужен файл .html")
+    require(args.out.suffix.lower() == ".html" and not args.out.is_symlink(), "Choose an .html file that is not a symbolic link")
     if args.out.exists():
         with args.out.open("rb") as current:
             require(current.read(64).startswith(b"<!doctype html><!-- web-design-review -->"),
-                    "Укажите другое имя. Файл создан вне review.py")
+                    "Choose another file name. This file was created outside review.py")
     args.out.write_text(page + "".join(cards) + "</main></html>", encoding="utf-8")
     print(summary)
     return int(states["match"] != len(scope))
 
 
 PAGE = """<!doctype html><!-- web-design-review -->
-<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Визуальная приёмка</title>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visual review</title>
 <style>
 *{box-sizing:border-box}body{font:16px/1.5 system-ui;color:#172431;background:#f2f4f5;margin:0}
 header,main{max-width:1660px;margin:auto;padding:20px 3vw}main{padding-top:0}
@@ -212,11 +212,11 @@ body:has(#focus:checked) section{display:block}
 body:has(#focus:checked) figure:not(:nth-child(2)){display:none}
 body:has(#focus:checked) figure{width:min(100%,var(--width));margin:auto}
 </style>
-<header><h1>Визуальная приёмка · @build@</h1><p>@summary@</p>
-<p>По отметкам проверяющего. Нажмите на кадр для исходного размера.</p>
-<label>Окно в CSS px <select onchange="for(const a of document.querySelectorAll('article')) a.hidden=!!this.value &amp;&amp; a.dataset.view!==this.value"><option value="">Все размеры</option>@options@</select></label>
-<label><input id="hide" type="checkbox"> Скрыть совпавшие</label>
-<label><input id="focus" type="checkbox"> Увеличить цель для наложения</label></header>
+<header><h1>Visual review · @build@</h1><p>@summary@</p>
+<p>Results reflect the reviewer's findings. Select an image to view it at full size.</p>
+<label>Viewport in CSS px <select onchange="for(const a of document.querySelectorAll('article')) a.hidden=!!this.value &amp;&amp; a.dataset.view!==this.value"><option value="">All sizes</option>@options@</select></label>
+<label><input id="hide" type="checkbox"> Hide matching variants</label>
+<label><input id="focus" type="checkbox"> Enlarge target for overlay</label></header>
 <main>"""
 
 
@@ -229,7 +229,7 @@ def main():
     try:
         return render(parser.parse_args())
     except (ValueError, KeyError, AttributeError, OverflowError, TypeError, OSError) as err:
-        print(f"Ошибка данных — {err}", file=sys.stderr)
+        print(f"Invalid data — {err}", file=sys.stderr)
         return 2
 
 

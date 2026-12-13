@@ -1,4 +1,4 @@
 interface:
   display_name: "Web Design Review"
-  short_description: "Аудит UX, адаптивные макеты и визуальная приёмка в браузере"
-  default_prompt: "Используй $web-design-review для полного аудита сайта или веб-приложения в браузере. Проверь адаптивность, покажи 10 системных и 20 точечных рекомендаций. Код пока не меняй."
+  short_description: "Audit web UX and verify responsive designs in a browser"
+  default_prompt: "Use $web-design-review to audit the site or web app in a browser. Check responsive behavior and give me 10 product-wide recommendations and 20 specific fixes. Leave the code unchanged."

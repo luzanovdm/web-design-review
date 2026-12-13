@@ -1,38 +1,38 @@
 ---
 name: web-design-review
-description: "Визуальное ревью и UX-аудит сайтов, лендингов и веб-приложений в браузере. Используй для аудита 10+20, арт-дирекции, адаптивных макетов, прототипов, точного переноса дизайна в веб и сверки реализации на разных ширинах. Для обычных правок фронтенда, SEO и изолированных проверок производительности полный цикл не нужен."
+description: "Review the visual design and UX of websites, landing pages, and web apps in a browser. Use for a 10+20 audit, art direction, responsive mockups, interactive prototypes, faithful implementation, or visual verification across viewports. Routine frontend edits, SEO work, and isolated performance checks do not need this full workflow."
 ---
 
 # Web Design Review
 
-Оценивай продукт по тому, насколько легко человек достигает своей цели, что он видит и чувствует в процессе и насколько хорошо интерфейс работает в разных условиях. Сохраняй характер бренда. Если локальная UX-правка утяжелила страницу или лишила её индивидуальности, найди более сильное решение. Пиши на языке владельца, по умолчанию по-русски.
+Judge how easily people reach their goals, what they see and feel along the way, and how the interface adapts to different conditions. Preserve brand identity. If a local usability fix makes the page feel heavier or less distinctive, find a stronger solution. Write in English unless the user requests another language.
 
-## Режим работы
+## Choose the stage
 
-- **Полный аудит** по умолчанию. Прочти [audit.md](references/audit.md). Исследуй работающий сайт, отдай доказательства, 10 системных и 20 конкретных рекомендаций. Код продукта не меняй. При узком запросе, например ревью одной пары снимков, ответь соразмерно задаче без квоты, полного обхода и нового окружения.
-- **Проработка и макеты**. Для «по аудиту составь план», «проработай детали», «пройдись как арт-директор» прочти [design.md](references/design.md). Изготовь и пересмотри адаптивные макеты, покажи взаимодействия. Исходники продукта оставь без изменений.
-- **Реализация**. Только по просьбе внедрить изменения прочти [transfer.md](references/transfer.md). Перенеси весь согласованный объём, проверь результат в браузере, исправь расхождения и пересними.
-- **Визуальная приёмка**. Для «сверь» используй [transfer.md](references/transfer.md) в режиме ревью. Для «сверь и исправь» пройди цикл до повторной проверки.
-- **Весь цикл**. По прямой просьбе последовательно выполни этапы до указанной границы. Не останавливайся между разрешёнными шагами. Если просят только промпт или передачу работы, отдай именно это.
+- **Full audit** by default. Read [audit.md](references/audit.md). Explore the live experience and deliver evidence, 10 product-wide recommendations, and 20 specific fixes. Leave product code unchanged. For a narrow request such as a single screenshot comparison, answer directly without a quota, full walkthrough, or new environment.
+- **Design plan and mockups**. For requests to develop the findings, refine details, or act as an art director, read [design.md](references/design.md). Produce and critique responsive mockups and demonstrate interactions. Leave product code unchanged.
+- **Implementation**. When asked to implement changes, read [transfer.md](references/transfer.md). Carry over the full approved scope, inspect the result in a browser, fix discrepancies, and capture it again.
+- **Visual verification**. For a comparison alone, follow [transfer.md](references/transfer.md) in review-only mode. For a request to compare and fix, repeat the comparison after corrections.
+- **Full cycle**. When explicitly asked, complete the stages through the requested boundary. Continue between authorized steps. If asked for a prompt or handoff only, deliver just that.
 
-При продолжении восстанови исходную задачу, последние поправки владельца, принятые решения и фактические разрешения. Не перезапускай аудит при готовых материалах. «Все экраны» включает и ранее сделанные. Последний обсуждавшийся раздел сам по себе не сужает задачу.
+When resuming, recover the original task, latest owner feedback, accepted decisions, and actual permissions. Reuse existing work. Include previously implemented screens when asked for all screens. Recent discussion of one section does not narrow the original scope.
 
-## До первого прохода
+## Before the walkthrough
 
-1. Прочти AGENTS.md и правила проекта. Найди бренд, компоненты и токены, актуальные макеты, прошлые ревью, договорённости по ролям и данным. Проверь, что открыта нужная версия сайта. Зафиксируй URL или маршрут без секретов, окружение, ветку и ревизию с учётом локальных изменений. Учитывай кеш, service worker, флаги и варианты эксперимента.
-2. Для визуальных выводов открой сайт в доступном браузере, взаимодействуй с ним и просмотри сами снимки. Предпочитай существующий стенд. Если нужен локальный запуск, используй разрешённый проектом способ. Не подменяй работающий экран чтением CSS, DOM или отчётом линтера. Если доступна только статика, дай полезную рецензию и обозначь непроверенное.
-3. До тестовых действий проверь среду, API, профиль и телеметрию. Для записи используй локальные демоданные, изолированные фикстуры или тестовый аккаунт. Исключи отправку тестовых событий в продакшен штатными средствами. Не трогай релизную аналитику. Публичный сайт изучай без реальных заявок, покупок, рассылок и изменений чужих данных. Не публикуй секреты, токены, персональные данные и внутренние макеты. Полностью синтетические закрытые состояния проверяй наравне с остальными.
-4. Соблюдай ограничения по запускам, владельцу ветки и нагрузке. При действующем agent-slot проводи тяжёлые конечные задачи через `agent-slot platform <секунды> -- <команда>`. Сохраняй кеши. Ручной осмотр отдельных сценариев в браузере не даёт разрешения запускать сборки, Storybook, полные UI/e2e-наборы или релизные проверки вопреки правилам проекта. Не публикуй сайт и не меняй продакшен без поручения.
-5. Складывай материалы отдельно от приложения по правилам проекта, например в design-audit/, design-plan/, design-review/. Сохраняй версии, относительные ссылки, понятный индекс и исходные кадры. Не перезаписывай чужие материалы.
+1. Read applicable AGENTS.md files and project rules. Find the brand guidelines, components and tokens, current mockups, previous reviews, role definitions, and data contracts. Verify the site version. Record a sanitized URL or route, environment, branch, and revision including local edits. Account for caching, service workers, flags, and experiments.
+2. Open the site in an available browser, use the interface, and inspect the screenshots. Prefer an existing preview. If you need a local instance, use an authorized project workflow. CSS, DOM inspection, and lint reports alone cannot establish visual quality. With static materials only, give a useful critique and identify what remains unverified.
+3. Before interacting with test data, check the environment, API, profile, and telemetry. For writes, use isolated local demo data, fixtures, or a test account. Keep test events out of production using supported controls. Preserve release analytics. Avoid real submissions, purchases, messages, and changes to other people's data on public sites. Keep secrets, tokens, personal data, and internal mockups private. Review fully synthetic restricted states as thoroughly as public ones.
+4. Respect project limits on launches, branch ownership, and machine load. Where agent-slot applies, run finite heavy jobs through `agent-slot platform <seconds> -- <command>`. Preserve caches. Permission for a focused browser walkthrough does not authorize restricted builds, Storybook, full UI or end-to-end suites, or release gates. Publishing and production changes require a corresponding request.
+5. Keep artifacts separate from product code according to project rules, for example in design-audit/, design-plan/, and design-review/. Preserve versions, relative links, a clear index, and original captures. Protect other contributors' work.
 
-## Реестр на весь цикл
+## Maintain one inventory throughout
 
-Покрытие считай на двух уровнях. Первый — **сценарий и состояние**. Второй — **состояние в конкретном размере и режиме взаимодействия**. Один десктопный кадр не закрывает мобильный сценарий. Внутри кадра проверяй каждое визуальное решение отдельно.
+Track coverage at two levels. First, count **flows and states**. Then count **each state at a specific viewport and input mode**. A desktop screenshot covers only the desktop case. Verify individual design decisions within each frame.
 
-- Сопоставь карту сайта, маршруты, вложенные поверхности, диалоги, редакторы, виджеты, компоненты, роли, ветви данных, старые макеты и поправки. Для каждого пункта запиши стабильный ID, цель человека, вход, шаги, данные, права, что сохранить, исходник, целевой вариант и проверку. Учитывай прямую ссылку и возврат.
-- Построй матрицу **до** начала сверки. Возьми реальные размеры макетов и характерные устройства аудитории. Если данных нет, стартовые ориентиры в CSS px — 390×844, 768×1024 и 1440×900. Проверь каждую значимую компоновку, короткое окно ноутбука, узкую ширину вплоть до 320 px и широкий экран там, где они меняют поведение. Для важных компонентов найди фактические пороги окна и контейнера, посмотри чуть ниже, на границе и чуть выше, плавно измени размер между ними. Не навязывай эти числа как CSS-брейкпоинты.
-- Различай размер окна, ширину контейнера, масштаб страницы, плотность пикселей, сенсорный ввод и мышь. Проверяй поддерживаемые движки по риску и доступности. Эмуляцию не выдавай за проверку на реальном телефоне. Не размножай бессмысленные комбинации, но включи все явно запрошенные варианты.
-- Для отсутствующего состояния оставь запись с причиной и способом воспроизведения. Веди раздельный счёт найденных, увиденных, спроектированных, внедрённых и подтверждённых состояний. Не уменьшай исходный объём из-за пробелов в снимках. Каждый новый раздел получает ту же глубину проработки.
-- При передаче следующей сессии приложи исходный бриф, поправки, решения владельца, список целей и отвергнутых версий, окружение, границы разрешений, покрытие и открытые вопросы. Сохрани одного исполнителя изменений на ветку.
+- Reconcile the site map, routes, nested surfaces, dialogs, editors, widgets, components, roles, data branches, previous mockups, and feedback. Give each entry a stable ID, user goal, entry point, steps, data, permissions, capabilities to preserve, original, target, and check. Include direct entry and return navigation.
+- Define the matrix **before comparing**. Start with actual mockup dimensions and common audience devices. If unknown, use 390×844, 768×1024, and 1440×900 CSS px as initial probes. Exercise each distinct layout, short laptop windows, narrow widths down to 320 px, and wide screens where relevant. Find actual viewport and container breakpoints for important components. Inspect just below, at, and above each threshold and resize continuously between them. These probes do not prescribe CSS breakpoints.
+- Distinguish viewport size, container width, page zoom, pixel density, touch, and mouse input. Prioritize supported engines by risk and availability. Label emulation separately from real-device testing. Skip irrelevant combinations while covering every explicitly requested variant.
+- Keep missing states in the inventory with reasons and reproduction steps. Count identified, observed, designed, implemented, and verified states separately. Preserve the denominator when captures are missing. Apply equal scrutiny to later additions.
+- When handing off, include the original brief, corrections, decisions, target list, rejected versions, environment, permissions, coverage, and open questions. Keep one writer per branch.
 
-В финале покажи самые сильные сравнения, фактическое покрытие с числителем и знаменателем, непроверенные условия и необходимые проверки перед релизом. Различай наблюдения, выводы по коду и гипотезы.
+Show the strongest comparisons, verified counts out of totals, untested conditions, and remaining pre-release checks. Distinguish observations, code findings, and hypotheses.

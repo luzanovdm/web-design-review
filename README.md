@@ -1,12 +1,12 @@
 # Web Design Review
 
-A Codex and Claude Code skill for visual UX audits, responsive design, interactive prototypes, and browser-based verification. Instructions are in Russian.
+A skill for Codex and Claude Code that covers visual UX audits, responsive mockups, interactive prototypes, and design verification in the browser.
 
-На десктопе каталог совпадает с макетом. На телефоне после возврата из карточки пропадают фильтры. На планшете в плане предусмотрены две колонки, но готового кадра нет. Навык позволяет проверить эти три случая отдельно и показать, какие выводы подтверждены снимком, какие требуют проверки поведения и где достаточно правила адаптации.
+A catalog matches its desktop mockup. On mobile, opening an item and going back clears the filters. On tablet, the design calls for two columns but provides no reference image. The skill separates these checks so you can see what a screenshot proves, what needs a live interaction, and what you can verify against a layout rule.
 
-## Установка
+## Install
 
-На macOS или Linux клонируйте репозиторий и выполните блок для своего агента. Если используете обоих, можно выполнить оба блока. Команды предполагают, что одноимённый навык ещё не установлен.
+On macOS or Linux, clone the repository and run the block for each agent you use. These commands assume you have no existing skill with the same name.
 
 ```sh
 git clone https://github.com/luzanovdm/web-design-review.git
@@ -21,30 +21,30 @@ mkdir -p "$HOME/.claude/skills"
 ln -s "$PWD/skills/web-design-review" "$HOME/.claude/skills/web-design-review"
 ```
 
-Откройте новую сессию в проекте сайта. В Codex используйте `$web-design-review`, в Claude Code — `/web-design-review`. Для обновления выполните `git pull --ff-only` в каталоге этого репозитория.
+Start a new session in your web project. Use `$web-design-review` in Codex or `/web-design-review` in Claude Code. To update the skill, run `git pull --ff-only` in this repository.
 
-## Примеры запросов
+## Example prompts
 
-**Аудит**
+**Audit**
 
-> $web-design-review Проведи визуальный аудит сайта в браузере. Пройди основные сценарии на телефоне и десктопе, проверь промежуточные ширины и управление клавиатурой. Дай 10 системных и 20 точечных рекомендаций. Код не меняй.
+> $web-design-review Audit the site in a browser. Walk through the main flows on mobile and desktop, check intermediate widths, and try keyboard navigation. Give me 10 product-wide recommendations and 20 specific fixes. Leave the code unchanged.
 
-**Дизайн-план**
+**Design plan**
 
-> $web-design-review Спроектируй адаптивные макеты по аудиту. Покажи исходные и новые страницы рядом. Сделай интерактивный прототип главного сценария и проведи повторный арт-директорский просмотр до реализации.
+> $web-design-review Turn the audit into responsive mockups. Show current and proposed pages side by side. Prototype the primary flow, then review every design again as an art director before implementation.
 
-**Реализация**
+**Implementation**
 
-> $web-design-review Перенеси согласованные макеты в проект. Проверь поведение между опорными размерами, исправь расхождения и покажи финальные сравнения.
+> $web-design-review Implement the approved mockups. Check how the layout adapts between reference sizes, fix discrepancies, and show the final comparisons.
 
-**Только сверка**
+**Verification only**
 
-> $web-design-review Сверь каталог с макетами на ширинах 390 и 1440 CSS px. На 768 проверь правило двух колонок. Проверь, сохраняются ли фильтры после возврата. Код не меняй.
+> $web-design-review Compare the catalog with its mockups at 390 and 1440 CSS px. Check the two-column rule at 768 px. Verify that filters survive a trip to an item and back. Leave the code unchanged.
 
-## Как устроена проверка
+## How verification works
 
-[Навык](skills/web-design-review/SKILL.md) связывает [аудит](skills/web-design-review/references/audit.md), [проектирование](skills/web-design-review/references/design.md) и [приёмку](skills/web-design-review/references/transfer.md). Для проверки сценариев нужен браузер и доступ к нужной версии сайта. При наличии только снимков агент может оценить видимую часть интерфейса.
+The [skill](skills/web-design-review/SKILL.md) connects the [audit](skills/web-design-review/references/audit.md), [design plan](skills/web-design-review/references/design.md), and [implementation review](skills/web-design-review/references/transfer.md). A live walkthrough requires a browser and access to the relevant version of the site. With screenshots alone, the agent can review the visible interface.
 
-[Генератор локальной галереи](skills/web-design-review/scripts/review.py) работает на Python 3.9+ без сторонних пакетов. Он группирует сравнения по размерам окна, учитывает масштаб PNG, позволяет наложить снимок сайта на макет и показывает недостающие проверки. Визуальное сходство оценивает проверяющий. [Формат реестра с примерами](skills/web-design-review/references/registry.md) описывает входные данные и команду запуска.
+The [local gallery generator](skills/web-design-review/scripts/review.py) uses Python 3.9+ and the standard library. It groups comparisons by viewport, accounts for PNG scale, overlays screenshots on mockups, and flags missing checks. The reviewer judges visual fidelity. See [the evidence register](skills/web-design-review/references/registry.md) for sample inputs and the command to run.
 
-Храните скриншоты, тестовые профили и отчёты вне публичного репозитория навыка.
+Keep screenshots, test profiles, and reports outside this public skill repository.
