@@ -27,7 +27,7 @@ Start a new session in your web project. Use `$web-design-review` in Codex or `/
 
 **Audit**
 
-> $web-design-review Audit the site in a browser. Walk through the main flows on mobile and desktop, check intermediate widths, and try keyboard navigation. Give me 10 product-wide recommendations and 20 specific fixes. Leave the code unchanged.
+> $web-design-review Audit the site in a browser. Walk through the main flows on mobile and desktop, check intermediate widths, and try keyboard navigation. Give me up to 10 product-wide recommendations and up to 20 specific fixes, ranked by impact. Leave the code unchanged.
 
 **Design plan**
 
