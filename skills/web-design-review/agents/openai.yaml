@@ -1,4 +1,4 @@
 interface:
   display_name: "Web Design Review"
   short_description: "Audit web UX and verify responsive designs in a browser"
-  default_prompt: "Use $web-design-review to audit the site or web app in a browser. Check responsive behavior and give me 10 product-wide recommendations and 20 specific fixes. Leave the code unchanged."
+  default_prompt: "Use $web-design-review to audit the site or web app in a browser. Check responsive behavior and give me up to 10 product-wide recommendations and up to 20 specific fixes. Leave the code unchanged."
