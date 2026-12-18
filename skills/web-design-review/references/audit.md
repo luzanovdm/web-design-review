@@ -24,6 +24,7 @@ When available and authorized, read support themes, reviews, on-site search quer
 Capture the visible viewport for each matrix entry. For long pages, also capture the page overview and key scroll positions. Record motion with a short video or frame sequence. Review overall composition, component detail at native scale, and transitions separately. Identify optical misalignment, noise, lost brand character, and sensitivity to data changes. Tie each finding to a frame, a specific element, and reproduction conditions.
 
 - **Attention budget.** For each state and width, name the primary action. Count elements that demand attention at once: accent fills, color highlights, badges, motion, carousels, autoplay, pop-ups. More than two is a finding. If you cannot name the primary action, the goal is unclear; resolve the goal before polishing.
+- **Core loop.** Count steps to the first useful result from the entry page and from an email or shared link. Give every decision a default that serves the user. Make every empty, end, and error state offer a useful next step or a clear finish. Review triggers, rewards, and retention with habit-loop-review if it is installed.
 - **Novelty budget.** List custom navigation, controls, scrolling, cursors, and visual treatments. For each, state what it does for the user. Keep it on the signature surface or where it clearly beats the familiar pattern. Otherwise propose the familiar pattern.
 
 ## Full audit deliverables
