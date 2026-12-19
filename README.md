@@ -1,12 +1,12 @@
 # Web Design Review
 
-A skill for Codex and Claude Code that covers visual UX audits, responsive mockups, interactive prototypes, and design verification in the browser.
+A skill for AI coding agents that support SKILL.md. It covers visual UX audits, responsive mockups, interactive prototypes, and design verification in the browser.
 
 A catalog matches its desktop mockup. On mobile, opening an item and going back clears the filters. On tablet, the design calls for two columns but provides no reference image. The skill separates these checks so you can see what a screenshot proves, what needs a live interaction, and what you can verify against a layout rule.
 
 ## Install
 
-On macOS or Linux, clone the repository and run the block for each agent you use. These commands assume you have no existing skill with the same name.
+On macOS or Linux, clone the repository and link the skill folder into the skills directory of your agent. The examples below are for Codex and Claude Code; other agents that read SKILL.md work the same way. These commands assume you have no existing skill with the same name.
 
 ```sh
 git clone https://github.com/luzanovdm/web-design-review.git
@@ -21,7 +21,7 @@ mkdir -p "$HOME/.claude/skills"
 ln -s "$PWD/skills/web-design-review" "$HOME/.claude/skills/web-design-review"
 ```
 
-Start a new session in your web project. Use `$web-design-review` in Codex or `/web-design-review` in Claude Code. To update the skill, run `git pull --ff-only` in this repository.
+Start a new session in your web project. Call the skill by name, for example `$web-design-review` in Codex or `/web-design-review` in Claude Code. To update the skill, run `git pull --ff-only` in this repository.
 
 ## Example prompts
 
